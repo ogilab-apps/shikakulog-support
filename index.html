@@ -86,8 +86,17 @@
         <p>プレミアムでは、資格ごとに写真を5枚まで添付できます。資格の登録・編集画面で、メモの下にある「添付画像」の「写真から追加」をタップします。写真を選び、新規登録なら「保存」、編集なら「更新」をタップしてください。</p>
       </details>
       <details>
-        <summary>機種変更後に画像を表示するには？</summary>
-        <p>バックアップファイル（JSON）には、どの資格に添付したか、画像のラベル、表示順が記録されます。同じ資格に添付した画像のコピーがアプリ内に残っていれば、読み込み後に再表示されます。</p>
+        <summary>同じiPhoneで、資格を削除した後も画像を復元できますか？</summary>
+        <p>資格を削除する前に、「設定」→「データをエクスポート」で<strong>「復元用に残す」</strong>を選び、ファイルを保存してください。アプリを削除せずにそのファイルを読み込むと、資格や添付を削除した後も画像を再表示できます。<strong>インポートすると現在のデータは置き換わります。</strong></p>
+        <p>この選択をしたときだけ、その時点の添付画像を復元用に残します。以前に残した画像も引き続き保持し、同じ画像を重複して保存しません。写真アプリにしか残っていない画像は選び直してください。</p>
+      </details>
+      <details>
+        <summary>復元用に残した画像を削除するには？</summary>
+        <p>「設定」→「復元用画像を削除」で、これまでの復元用の指定をすべて解除します。現在添付していない画像だけがアプリから削除されます。添付中の画像や写真アプリの原本は残ります。</p>
+      </details>
+      <details>
+        <summary>機種変更やアプリの再インストール後に画像を表示するには？</summary>
+        <p>バックアップファイル（JSON）には、どの資格に添付したか、画像のラベル、表示順が記録されます。「復元用に残す」を選んだ画像もファイルには含まれません。画像が見つからない場合は元の写真を選び直します。</p>
         <ol>
           <li>旧端末のshikakuLogで「設定」から「データをエクスポート」を選びます。ファイルと元の写真を新しい端末で開けるようにしておきます。</li>
           <li>新しい端末でshikakuLog（1.7.0以降）を開き、「設定」から「データをインポート」を選びます。<strong>現在のデータが置き換わります。実行前に件数と削除対象を確認してください。</strong></li>
@@ -116,8 +125,17 @@
           <p>With Premium, you can attach up to five photos per certification. When adding or editing a certification, find Attachments below the notes field and tap Add photos. Choose your photos, then tap Save for a new certification or Update for an existing one.</p>
         </details>
         <details>
-          <summary>How do I get my photos back on a new device?</summary>
-          <p>The exported JSON file records which certification each photo belongs to, its label, and its display order. Photos reappear after import if the app still has a copy for the same certification.</p>
+          <summary>Can I recover photos on the same iPhone after deleting a certification?</summary>
+          <p>Before deleting the certification, go to Settings → Export data, choose <strong>Keep for recovery</strong>, and save the file. If you keep the app installed, importing that file can restore photos even after you remove an attachment or delete the certification. <strong>Importing replaces your current data.</strong></p>
+          <p>Each time you choose this option, the app keeps the current attachments alongside earlier selections without duplicating files. Skipping the option leaves earlier selections unchanged. If the only remaining copy is in Photos, you’ll need to select it again.</p>
+        </details>
+        <details>
+          <summary>How do I clear photos kept for recovery?</summary>
+          <p>Go to Settings → Clear recovery photos to clear all recovery selections. The app deletes only copies that are no longer attached. Current attachments and originals in Photos remain intact.</p>
+        </details>
+        <details>
+          <summary>How do I get my photos back after switching devices or reinstalling the app?</summary>
+          <p>The exported JSON file records which certification each photo belongs to, its label, and its display order. Even if you choose Keep for recovery, the file does not contain the images. Select the originals again for any missing photos.</p>
           <ol>
             <li>On your old device, open Settings in shikakuLog and tap Export data. Make sure you can access both the file and your original photos on your new device.</li>
             <li>On your new device, open Settings in shikakuLog version 1.7.0 or later and tap Import data. <strong>Importing replaces your current data. Check the counts and any attachments marked for removal before confirming.</strong></li>
