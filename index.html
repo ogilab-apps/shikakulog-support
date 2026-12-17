@@ -31,6 +31,8 @@
       line-height: 1.9;
     }
     main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    header a { padding: 8px 0; font-size: 14px; }
     .brand { font-weight: 700; font-size: 24px; letter-spacing: 0.02em; }
     .brand .log { color: var(--accent); }
     .tagline { color: var(--muted); margin-top: 4px; }
@@ -43,13 +45,25 @@
       padding: 16px 20px;
       margin: 16px 0;
     }
-    a { color: var(--accent); }
+    a { color: var(--accent); overflow-wrap: anywhere; }
+    [id] { scroll-margin-top: 24px; }
+    .faq { margin-top: 16px; padding-block: 0; }
+    .faq details + details { border-top: 1px solid var(--border); }
+    .faq summary { padding: 14px 0; font-size: 16px; font-weight: 600; cursor: pointer; }
+    .faq summary::marker { color: var(--accent); }
+    .faq details[open] { padding-bottom: 16px; }
+    .faq ol { padding-left: 1.5em; margin-top: 8px; }
+    .faq li + li { margin-top: 8px; }
+    section[lang="en"] { line-height: 1.7; }
     footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
   </style>
 </head>
 <body>
   <main>
-    <div class="brand">shikaku<span class="log">Log</span></div>
+    <header>
+      <h1 class="brand">shikaku<span class="log">Log</span></h1>
+      <a href="#en" lang="en">English</a>
+    </header>
     <p class="tagline">資格管理を、もっとシンプルに。</p>
 
     <h2>アプリについて</h2>
@@ -64,15 +78,59 @@
       <p>メール: <a href="mailto:shikakulog@gmail.com">shikakulog@gmail.com</a></p>
     </div>
 
+    <h2 id="photos">画像添付について（1.7.0以降）</h2>
+    <p><strong>アプリから書き出したバックアップには画像本体が含まれません。</strong>機種変更に備えて、写真アプリに元の写真を残しておいてください。</p>
+    <div class="card faq">
+      <details>
+        <summary>証明書や学習メモを添付するには？</summary>
+        <p>プレミアムでは、資格ごとに写真を5枚まで添付できます。資格の登録・編集画面で、メモの下にある「添付画像」の「写真から追加」をタップします。写真を選び、新規登録なら「保存」、編集なら「更新」をタップしてください。</p>
+      </details>
+      <details>
+        <summary>機種変更後に画像を表示するには？</summary>
+        <p>バックアップファイル（JSON）には、どの資格に添付したか、画像のラベル、表示順が記録されます。同じ資格に添付した画像のコピーがアプリ内に残っていれば、読み込み後に再表示されます。</p>
+        <ol>
+          <li>旧端末のshikakuLogで「設定」から「データをエクスポート」を選びます。ファイルと元の写真を新しい端末で開けるようにしておきます。</li>
+          <li>新しい端末でshikakuLog（1.7.0以降）を開き、「設定」から「データをインポート」を選びます。<strong>現在のデータが置き換わります。実行前に件数と削除対象を確認してください。</strong></li>
+          <li>資格の詳細で「添付画像」を開き、見つからない画像の「画像を再追加」をタップします。編集画面でも「画像を再追加」をタップして元の写真を選び、最後に「更新」をタップしてください。</li>
+        </ol>
+      </details>
+      <details>
+        <summary>プレミアムの利用期間が終わったら？</summary>
+        <p>添付済みの画像は引き続き閲覧・削除できます。見つからない画像の再追加も可能です。新規追加と既存の画像の差し替えにはプレミアムが必要です。</p>
+      </details>
+    </div>
+
     <h2>プライバシーポリシー・利用規約</h2>
     <p><a href="./privacy.html">プライバシーポリシー</a> / <a href="./terms.html">利用規約</a></p>
 
-    <h2 lang="en">English</h2>
-    <p lang="en">
-      shikakuLog is a simple certification tracker. All of your data is stored on your device and the app works offline.
-      For support, feedback, or bug reports, email <a href="mailto:shikakulog@gmail.com">shikakulog@gmail.com</a>.<br />
-      <a href="./privacy-en.html">Privacy Policy</a> / <a href="./terms-en.html">Terms of Use</a>
-    </p>
+    <section lang="en" id="en">
+      <h2>English support</h2>
+      <p>shikakuLog is a simple certification tracker. All of your data is stored on your device and the app works offline.</p>
+      <p class="card">For support, feedback, or bug reports, email <a href="mailto:shikakulog@gmail.com">shikakulog@gmail.com</a>.</p>
+
+      <h2 id="photos-en">Photo attachments (version 1.7.0 or later)</h2>
+      <p><strong>Backups exported from the app do not include image files.</strong> Keep the originals in Photos so you can reattach them when you switch devices.</p>
+      <div class="card faq">
+        <details>
+          <summary>How do I attach a certificate or study notes?</summary>
+          <p>With Premium, you can attach up to five photos per certification. When adding or editing a certification, find Attachments below the notes field and tap Add photos. Choose your photos, then tap Save for a new certification or Update for an existing one.</p>
+        </details>
+        <details>
+          <summary>How do I get my photos back on a new device?</summary>
+          <p>The exported JSON file records which certification each photo belongs to, its label, and its display order. Photos reappear after import if the app still has a copy for the same certification.</p>
+          <ol>
+            <li>On your old device, open Settings in shikakuLog and tap Export data. Make sure you can access both the file and your original photos on your new device.</li>
+            <li>On your new device, open Settings in shikakuLog version 1.7.0 or later and tap Import data. <strong>Importing replaces your current data. Check the counts and any attachments marked for removal before confirming.</strong></li>
+            <li>Open the certification, tap Attachments, and tap Reattach image for the missing photo. On the edit screen, tap Reattach photo, choose the original, and tap Update.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>What happens when Premium ends?</summary>
+          <p>You can still view and remove existing attachments and reattach missing photos. Adding new photos or replacing existing ones requires Premium.</p>
+        </details>
+      </div>
+      <p><a href="./privacy-en.html">Privacy Policy</a> / <a href="./terms-en.html">Terms of Use</a></p>
+    </section>
 
     <footer>© 2026 ogilab</footer>
   </main>
